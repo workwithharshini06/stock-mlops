@@ -1,0 +1,12 @@
+services:
+  api:                       # FastAPI  -> http://localhost:8000/docs
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data", "./models:/app/models", "./logs:/app/logs"]
+    environment: ["NEWS_API_KEY=${NEWS_API_KEY:-}"]
+  dashboard:                 # Streamlit -> http://localhost:8501
+    build: .
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["8501:8501"]
+    volumes: ["./data:/app/data", "./models:/app/models", "./logs:/app/logs"]
+    environment: ["NEWS_API_KEY=${NEWS_API_KEY:-}"]

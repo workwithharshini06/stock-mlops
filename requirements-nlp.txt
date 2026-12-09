@@ -1,0 +1,3 @@
+# Optional: HuggingFace sentiment model (large download). Without it a lightweight lexicon is used.
+transformers
+torch

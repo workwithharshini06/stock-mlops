@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+xgboost
+yfinance
+joblib
+requests
+fastapi
+uvicorn[standard]
+streamlit
+tensorflow>=2.16
+pytest
+httpx
