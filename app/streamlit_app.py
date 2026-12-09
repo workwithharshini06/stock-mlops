@@ -22,7 +22,10 @@ with st.sidebar:
     st.header("Controls")
     preset = st.selectbox("Popular tickers", ["AAPL", "TSLA", "MSFT", "GOOGL", "RELIANCE.NS", "TCS.NS", "INFY.NS"])
     ticker = st.text_input("Or type a ticker", preset).upper().strip()
-    use_lstm = st.checkbox("Train LSTM too (slower)", value=True)
+    import importlib.util
+    HAS_TF = importlib.util.find_spec("tensorflow") is not None
+    use_lstm = st.checkbox("Train LSTM too (slower)", value=HAS_TF, disabled=not HAS_TF,
+                           help=None if HAS_TF else "TensorFlow isn't installed on this server. Run locally for the LSTM.")
     if st.button("▶ Run full pipeline", type="primary", use_container_width=True):
         with st.spinner("Fetching data → sentiment → features → training → hashing → blockchain…"):
             try:
