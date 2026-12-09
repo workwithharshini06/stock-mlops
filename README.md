@@ -1,3 +1,4 @@
+![CI](https://github.com/workwithharshini06/stock-mlops/actions/workflows/main.yml/badge.svg)
 # 📈 StockOps: AI Stock Prediction System with MLOps Pipeline
 
 Next-day price forecasting with Random Forest, XGBoost and LSTM, news-sentiment NLP, FastAPI, a Streamlit
