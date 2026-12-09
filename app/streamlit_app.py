@@ -79,6 +79,8 @@ with tab3:
     colour = {"HEALTHY": "🟢", "DEGRADED": "🔴"}.get(mon["status"], "⚪")
     st.subheader(f"{colour} {mon['status']}")
     st.write(mon["message"])
+    if mon["status"] == "INSUFFICIENT_DATA":
+        st.info("Monitoring needs predictions logged on several different days. This free cloud demo resets its files on every restart, so live monitoring runs on the local deployment with the daily scheduled job.")
     if "live_mape" in mon:
         a, b = st.columns(2)
         a.metric("Live MAPE %", mon["live_mape"]); b.metric("Test-time MAPE %", mon["train_mape"])
